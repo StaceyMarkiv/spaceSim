@@ -1,6 +1,6 @@
 import time
 import pygame
-from move_functions import *
+from functions import *
 from objects import *
 from constants import *
 
@@ -8,20 +8,25 @@ mouse_x, mouse_y = 0, 0  # начальное положение мышки (н�
 k = k_init
 
 pygame.init()
-screen = pygame.display.set_mode((1500, 800))
+screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Planetary acceleration")
 style = pygame.font.SysFont("arial", 36)
 render_fps = style.render('fps ' + str(fps), True, 'blue')
 render_time_speed = style.render('acceleration: ' + str(time_speed), True, 'blue')
 
+btn_style = pygame.font.SysFont("arial", 20)
+btn_x = screen_width - 200
+btn_y = 30
+add_btn = Button(btn_x, btn_y, 150, 50, btn_style, 'Button One', add_new_satellite)
+
 planets = []
 
 # Солнце
-p = Planet(0, 0, 696_000_000, 1.9891 * 10 ** 30, 'orange')
+p = SpaceObject(0, 0, 696_000_000, 1.9891 * 10 ** 30, 'orange')
 planets.append(p)
 
 for i in range(14, 20):
-    p = Planet((-1) ** i * (i * 10 ** 9 + 10 ** 9), 0, 1, 1, 'green')
+    p = SpaceObject((-1) ** i * (i * 10 ** 9 + 10 ** 9), 0, 1, 1, 'green')
     planets.append(p)
     planets[i - 13].speed[1] += (-1) ** i * 29273.6 * time_speed / fps
 
@@ -56,7 +61,7 @@ while running:
                 mouse_y = new_y - y * k
 
             if event.button == 3:  # правая кнопка мыши - добавляем планету в точку, куда указывает мышка
-                planets.append(Planet(new_x, new_y, 6371000, 5.9722 * 10 ** 24, 'blue'))
+                planets.append(SpaceObject(new_x, new_y, 6371000, 5.9722 * 10 ** 24, 'blue'))
 
             if event.button == 2:  # нажатие колёсика - ускорение работы программы
                 if time_speed >= 100000:
@@ -93,7 +98,6 @@ while running:
             planet.draw(screen, mouse_x, mouse_y, k)  # отображаем всё
     planets = new_planets  # обновляем массив
 
-    screen.blit(render_fps, (10, 10))  # выводим fps
-    screen.blit(render_time_speed, (10, 50))  # выводим ускорение
+    add_btn.process(screen)
     pygame.display.update()
 pygame.quit()  # заканчиваем

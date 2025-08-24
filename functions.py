@@ -1,9 +1,10 @@
-from objects import Planet
+from objects import SpaceObject
 from constants import *
 
 __all__ = [
     'update_forces',
-    'remove_collides'
+    'remove_collides',
+    'add_new_satellite'
 ]
 
 
@@ -31,12 +32,16 @@ def remove_collides(planets, collides):
         p2 = planets[i[1]]
         if p1.status and p2.status:  # если обе планеты ещё существуют
             if p1.m > p2.m:  # какая планета больше по массе, та и выиграла
-                new_planet = Planet(p1.x, p1.y, p1.r + p2.r, p1.m + p2.m, p1.color)
+                new_planet = SpaceObject(p1.x, p1.y, p1.r + p2.r, p1.m + p2.m, p1.color)
             else:
-                new_planet = Planet(p2.x, p2.y, p1.r + p2.r, p1.m + p2.m, p2.color)
+                new_planet = SpaceObject(p2.x, p2.y, p1.r + p2.r, p1.m + p2.m, p2.color)
 
             new_planet.speed = [(p1.m * p1.speed[0] + p2.m * p2.speed[0]) / (p1.m + p2.m),
                                 (p1.m * p1.speed[1] + p2.m * p2.speed[1]) / (p1.m + p2.m)]
 
             planets.append(new_planet)
             p1.status = p2.status = 0
+
+
+def add_new_satellite():
+    print('add btn pressed')
